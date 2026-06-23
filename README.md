@@ -31,7 +31,7 @@ Claude will clone the repo and push the functions to your workspace.
    ```sh
    git clone https://github.com/xano-community/integration-cloudflare-edge.git
    cd integration-cloudflare-edge
-   xano workspace push . -w <your-workspace-id>
+   xano workspace push -w <your-workspace-id>
    ```
 
    Replace `<your-workspace-id>` with the ID from `xano workspace list`.
