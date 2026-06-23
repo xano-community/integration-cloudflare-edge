@@ -6,7 +6,7 @@ Purge cached content and manage DNS records on Cloudflare from your Xano backend
 
 | Function | Description |
 | --- | --- |
-| `cloudflare_purge_cache` | Purges cached content from Cloudflare by URLs or tags. |
+| `cloudflare_purge_cache` | Purges cached content from Cloudflare by URLs (`files`), cache tags (`tags`), hostnames (`hosts`), or URL prefixes (`prefixes`). |
 | `cloudflare_create_dns_record` | Creates a DNS record for a Cloudflare zone. |
 
 ## Install
@@ -31,10 +31,10 @@ Claude will clone the repo and push the functions to your workspace.
    ```sh
    git clone https://github.com/xano-community/integration-cloudflare-edge.git
    cd integration-cloudflare-edge
-   xano workspace:push . -w <your-workspace-id>
+   xano workspace push . -w <your-workspace-id>
    ```
 
-   Replace `<your-workspace-id>` with the ID from `xano workspace:list`.
+   Replace `<your-workspace-id>` with the ID from `xano workspace list`.
 
 ## Configure Credentials
 
@@ -66,7 +66,7 @@ function.run "cloudflare_purge_cache" {
 
 ### `cloudflare_purge_cache`
 
-Removes cached resources from Cloudflare's edge network for a specific zone. You can target individual URLs, cache tags, or purge everything. Use this after publishing content updates or deploying changes to ensure visitors immediately see the latest version of your site.
+Removes cached resources from Cloudflare's edge network for a specific zone. You can target individual URLs (`files`), cache tags (`tags`), hostnames (`hosts`), URL prefixes (`prefixes`), or purge everything. Use this after publishing content updates or deploying changes to ensure visitors immediately see the latest version of your site.
 
 ### `cloudflare_create_dns_record`
 
